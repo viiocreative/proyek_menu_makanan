@@ -1,15 +1,21 @@
 #include <iostream>
 #include <string>
-#include <limits> // Digunakan untuk membersihkan buffer input saat jeda layar
+#include <limits>
 
 using namespace std;
 
-// Fungsi untuk menghitung subtotal per item (Function to calculate item subtotal)
-int hitungSubtotal(int harga, int jumlah) {
-    return harga * jumlah;
+// =========================================================================
+// INTEGRASI MATEMATIKA (MATHEMATICS INTEGRATION)
+// Fungsi untuk menghitung total harga dan total kalori berdasarkan porsi
+// =========================================================================
+int hitungTotal(int nilaiSatuan, int jumlahPorsi) {
+    return nilaiSatuan * jumlahPorsi;
 }
 
-// Fungsi untuk menahan jendela konsol agar tidak langsung menutup (Pause screen)
+// =========================================================================
+// SISTEM JEDA LAYAR (PAUSE SYSTEM)
+// Menahan jendela terminal (.exe) agar tidak langsung menutup otomatis
+// =========================================================================
 void tahanLayar() {
     cout << "\nTekan ENTER untuk keluar / Press ENTER to exit...";
     cin.clear();
@@ -18,111 +24,141 @@ void tahanLayar() {
 }
 
 int main() {
-    // Data Menu Makanan (Food Menu Data)
-    string makanan[3] = {"Nasi Goreng Spesial", "Mie Ayam Bakso", "Ayam Geprek Sambal Matah"};
-    string makananEn[3] = {"Special Fried Rice", "Chicken Noodle Meatball", "Smashed Chicken Sambal Matah"};
-    int hargaMakanan[3] = {18000, 15000, 16000};
+    // ---------------------------------------------------------------------
+    // DATA MENU MAKANAN & MINUMAN (DWIBAHASA + HARGA + IPA GIZI & KALORI)
+    // ---------------------------------------------------------------------
+    const int JUMLAH_MENU = 5;
 
-    // Data Menu Minuman (Beverage Menu Data)
-    string minuman[3] = {"Es Teh Manis", "Es Jeruk Segar", "Kopi Susu Gula Aren"};
-    string minumanEn[3] = {"Iced Sweet Tea", "Fresh Iced Orange", "Palm Sugar Iced Latte"};
-    int hargaMinuman[3] = {5000, 7000, 12000};
+    // Nama menu dalam Bahasa Indonesia dan Bahasa Inggris
+    string menuId[JUMLAH_MENU] = {
+        "Nasi Merah Ayam Panggang (Makanan)",
+        "Gado-Gado Sayur Segar (Makanan)",
+        "Salad Buah Yoghurt (Makanan)",
+        "Jus Jeruk Murni Tanpa Gula (Minuman)",
+        "Susu Kedelai Hangat (Minuman)"
+    };
 
-    int pilihMakanan, jumlahMakanan;
-    int pilihMinuman, jumlahMinuman;
+    string menuEn[JUMLAH_MENU] = {
+        "Brown Rice & Grilled Chicken (Food)",
+        "Fresh Vegetable Salad with Peanut Sauce (Food)",
+        "Fruit Salad with Yoghurt (Food)",
+        "Pure Unsweetened Orange Juice (Drink)",
+        "Warm Soy Milk (Drink)"
+    };
 
-    cout << "=========================================================\n";
-    cout << "     APLIKASI PEMESANAN MAKANAN & MINUMAN (SMK PPLG)     \n";
-    cout << "     Digital Food & Beverage Ordering Application        \n";
-    cout << "=========================================================\n\n";
+    // Harga satuan dalam Rupiah (untuk perhitungan Matematika)
+    int harga[JUMLAH_MENU] = {25000, 15000, 18000, 10000, 8000};
 
-    // 1. Tampilkan Daftar Makanan (Display Food Menu)
-    cout << "--- DAFTAR MENU MAKANAN / FOOD MENU ---\n";
-    for (int i = 0; i < 3; i++) {
-        cout << i + 1 << ". " << makanan[i] << " (" << makananEn[i] << ") - Rp " << hargaMakanan[i] << "\n";
+    // Jumlah kalori dalam kkal per porsi (Integrasi IPA - Energi Makanan)
+    int kalori[JUMLAH_MENU] = {450, 320, 210, 110, 130};
+
+    // Kandungan gizi utama dalam Bahasa Indonesia & Inggris (Integrasi IPA - Nutrisi)
+    string giziId[JUMLAH_MENU] = {
+        "Karbohidrat Kompleks, Protein Tinggi, Serat",
+        "Vitamin A & C, Serat, Protein Nabati",
+        "Probiotik, Kalsium, Vitamin, Antioksidan",
+        "Vitamin C Tinggi, Kalium, Folat",
+        "Protein Nabati, Isoflavon, Zat Besi"
+    };
+
+    string giziEn[JUMLAH_MENU] = {
+        "Complex Carbohydrates, High Protein, Fiber",
+        "Vitamins A & C, Fiber, Plant Protein",
+        "Probiotics, Calcium, Vitamins, Antioxidants",
+        "High Vitamin C, Potassium, Folate",
+        "Plant Protein, Isoflavones, Iron"
+    };
+
+    int pilihan, jumlahPorsi;
+
+    // ---------------------------------------------------------------------
+    // TAMPILAN HEADER & DAFTAR MENU (BILINGUAL UI)
+    // ---------------------------------------------------------------------
+    cout << "====================================================================\n";
+    cout << "   APLIKASI KANTIN SEHAT DIGITAL (IPA • MTK • B.INDO • B.INGGRIS)   \n";
+    cout << "   Digital Healthy Canteen App (Science • Math • Bilingual)         \n";
+    cout << "====================================================================\n\n";
+
+    cout << "Daftar Menu Makanan & Minuman / Food & Drink Menu:\n";
+    cout << "--------------------------------------------------------------------\n";
+    for (int i = 0; i < JUMLAH_MENU; i++) {
+        cout << i + 1 << ". " << menuId[i] << "\n";
+        cout << "   [" << menuEn[i] << "]\n";
+        cout << "   Harga (Price)   : Rp " << harga[i] << " | Kalori (Calories): " << kalori[i] << " kkal\n";
+        cout << "   Gizi (Nutrients): " << giziId[i] << " (" << giziEn[i] << ")\n";
+        cout << "--------------------------------------------------------------------\n";
     }
 
-    // Input Pilihan Makanan dengan Validasi
-    cout << "\nPilih menu makanan (1-3) / Select food (1-3): ";
-    if (!(cin >> pilihMakanan)) {
+    // ---------------------------------------------------------------------
+    // INPUT PILIHAN MENU DENGAN VALIDASI
+    // ---------------------------------------------------------------------
+    cout << "\nPilih nomor menu (1-" << JUMLAH_MENU << ") / Select menu number (1-" << JUMLAH_MENU << "): ";
+    if (!(cin >> pilihan)) {
         cout << "Error: Input harus berupa angka! / Input must be a number!\n";
         tahanLayar();
         return 1;
     }
-    if (pilihMakanan < 1 || pilihMakanan > 3) {
-        cout << "Error: Pilihan makanan tidak tersedia! / Invalid food choice!\n";
+
+    if (pilihan < 1 || pilihan > JUMLAH_MENU) {
+        cout << "Error: Nomor menu tidak tersedia! / Menu number is not available!\n";
         tahanLayar();
         return 1;
     }
 
-    // Input Jumlah Makanan dengan Validasi
-    cout << "Jumlah porsi makanan / Food quantity: ";
-    if (!(cin >> jumlahMakanan)) {
+    // ---------------------------------------------------------------------
+    // INPUT JUMLAH PORSI DENGAN VALIDASI
+    // ---------------------------------------------------------------------
+    cout << "Masukkan jumlah porsi / Enter number of portions: ";
+    if (!(cin >> jumlahPorsi)) {
         cout << "Error: Input harus berupa angka! / Input must be a number!\n";
         tahanLayar();
         return 1;
     }
-    if (jumlahMakanan <= 0) {
-        cout << "Error: Jumlah porsi harus lebih dari 0! / Quantity must be greater than 0!\n";
+
+    if (jumlahPorsi <= 0) {
+        cout << "Error: Jumlah porsi harus lebih dari 0! / Portions must be greater than 0!\n";
         tahanLayar();
         return 1;
     }
 
-    // 2. Tampilkan Daftar Minuman (Display Beverage Menu)
-    cout << "\n--- DAFTAR MENU MINUMAN / BEVERAGE MENU ---\n";
-    for (int i = 0; i < 3; i++) {
-        cout << i + 1 << ". " << minuman[i] << " (" << minumanEn[i] << ") - Rp " << hargaMinuman[i] << "\n";
+    // ---------------------------------------------------------------------
+    // PROSES PERHITUNGAN MATEMATIKA (HARGA & KALORI)
+    // ---------------------------------------------------------------------
+    int idx = pilihan - 1;
+    int totalBayar = hitungTotal(harga[idx], jumlahPorsi);
+    int totalKalori = hitungTotal(kalori[idx], jumlahPorsi);
+
+    // ---------------------------------------------------------------------
+    // RINGKASAN PESANAN & INFORMASI GIZI (BILINGUAL RECEIPT)
+    // ---------------------------------------------------------------------
+    cout << "\n====================================================================\n";
+    cout << "            RINGKASAN PESANAN & GIZI / ORDER & NUTRITION SUMMARY    \n";
+    cout << "====================================================================\n";
+    cout << "Menu (ID)                 : " << menuId[idx] << "\n";
+    cout << "Menu (EN)                 : " << menuEn[idx] << "\n";
+    cout << "Jumlah Porsi (Portions)   : " << jumlahPorsi << " porsi (portions)\n";
+    cout << "Harga Satuan (Unit Price) : Rp " << harga[idx] << "\n";
+    cout << "Kalori Satuan (Unit Cal.) : " << kalori[idx] << " kkal (kcal)\n";
+    cout << "--------------------------------------------------------------------\n";
+    cout << "Kandungan Penting (ID)    : " << giziId[idx] << "\n";
+    cout << "Key Nutrients (EN)        : " << giziEn[idx] << "\n";
+    cout << "--------------------------------------------------------------------\n";
+    cout << "TOTAL PEMBAYARAN (TOTAL)  : Rp " << totalBayar << "\n";
+    cout << "TOTAL ENERGI (CALORIES)   : " << totalKalori << " kkal (kcal)\n";
+    cout << "====================================================================\n";
+
+    // Edukasi singkat IPA berdasarkan total kalori pesanan
+    if (totalKalori > 800) {
+        cout << "Catatan IPA / Science Note: Asupan energi cukup tinggi, imbangi\n";
+        cout << "dengan aktivitas fisik! / High energy intake, balance with exercise!\n";
+    } else {
+        cout << "Catatan IPA / Science Note: Asupan kalori seimbang untuk aktivitas\n";
+        cout << "harian! / Balanced calorie intake for daily activities!\n";
     }
 
-    // Input Pilihan Minuman dengan Validasi
-    cout << "\nPilih menu minuman (1-3) / Select beverage (1-3): ";
-    if (!(cin >> pilihMinuman)) {
-        cout << "Error: Input harus berupa angka! / Input must be a number!\n";
-        tahanLayar();
-        return 1;
-    }
-    if (pilihMinuman < 1 || pilihMinuman > 3) {
-        cout << "Error: Pilihan minuman tidak tersedia! / Invalid beverage choice!\n";
-        tahanLayar();
-        return 1;
-    }
+    cout << "\nTerima kasih telah memesan! / Thank you for your order!\n";
 
-    // Input Jumlah Minuman dengan Validasi
-    cout << "Jumlah gelas minuman / Beverage quantity: ";
-    if (!(cin >> jumlahMinuman)) {
-        cout << "Error: Input harus berupa angka! / Input must be a number!\n";
-        tahanLayar();
-        return 1;
-    }
-    if (jumlahMinuman <= 0) {
-        cout << "Error: Jumlah minuman harus lebih dari 0! / Quantity must be greater than 0!\n";
-        tahanLayar();
-        return 1;
-    }
-
-    // 3. Hitung Subtotal dan Total Pembayaran
-    int hargaSatuanMakanan = hargaMakanan[pilihMakanan - 1];
-    int subtotalMakanan = hitungSubtotal(hargaSatuanMakanan, jumlahMakanan);
-
-    int hargaSatuanMinuman = hargaMinuman[pilihMinuman - 1];
-    int subtotalMinuman = hitungSubtotal(hargaSatuanMinuman, jumlahMinuman);
-
-    int totalKeseluruhan = subtotalMakanan + subtotalMinuman;
-
-    // 4. Tampilkan Struk Pemesanan (Bilingual Receipt)
-    cout << "\n=========================================================\n";
-    cout << "           STRUK PEMESANAN / ORDER RECEIPT               \n";
-    cout << "=========================================================\n";
-    cout << "Makanan (Food)       : " << makanan[pilihMakanan - 1] << " (" << jumlahMakanan << "x)\n";
-    cout << "Subtotal Makanan     : Rp " << subtotalMakanan << "\n";
-    cout << "---------------------------------------------------------\n";
-    cout << "Minuman (Beverage)   : " << minuman[pilihMinuman - 1] << " (" << jumlahMinuman << "x)\n";
-    cout << "Subtotal Minuman     : Rp " << subtotalMinuman << "\n";
-    cout << "=========================================================\n";
-    cout << "TOTAL PEMBAYARAN     : Rp " << totalKeseluruhan << "\n";
-    cout << "=========================================================\n";
-    cout << "Terima kasih atas pesanan Anda! / Thank you for your order!\n";
-
-    tahanLayar(); // Menahan layar sebelum program selesai
+    // Menahan layar sebelum program berhenti
+    tahanLayar();
     return 0;
 }
